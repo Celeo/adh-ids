@@ -53,12 +53,14 @@ func NewCommand() *cli.Command {
 
 			log.Info().Msg("Configuring Database Repository")
 			db, err := database.New(database.DBOptions{
-				Host:     config.GetConfig().Database.Host,
-				Port:     fmt.Sprint(config.GetConfig().Database.Port),
-				User:     config.GetConfig().Database.Username,
-				Password: config.GetConfig().Database.Password,
-				Database: config.GetConfig().Database.DatabaseName,
-				Driver:   config.GetConfig().Database.Driver,
+				Host:         config.GetConfig().Database.Host,
+				Port:         fmt.Sprint(config.GetConfig().Database.Port),
+				User:         config.GetConfig().Database.Username,
+				Password:     config.GetConfig().Database.Password,
+				Database:     config.GetConfig().Database.DatabaseName,
+				Driver:       config.GetConfig().Database.Driver,
+				MaxOpenConns: config.GetConfig().Database.MaxOpenConns,
+				MaxIdleConns: config.GetConfig().Database.MaxIdleConns,
 			})
 			if err != nil {
 				log.Error().Msgf("unable to configure database: %s", err)
